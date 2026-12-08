@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-215134-54E7-SheppardA381737HermiteTieGeneratingFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the increasing one-based enumeration $a(1),a(2),\\ldots$ of the qualifying Hermite orders below, Sheppard conjectured the ordinary generating function identity\n$$\n\\sum_{n\\ge 1}a(n)X^n=\\frac{8X+5X^2+5X^3-X^4-X^5}{(1-X)^3(1+X)^2}\\quad\\text{in }\\mathbb{Q}[[X]].\n$$\nThe series has coefficient $0$ at $X^0$ and coefficient $a(n)$ at every $X^n$ with $n\\ge 1$. The denominator has constant coefficient $1$, and the quotient uses its inverse in $\\mathbb{Q}[[X]]$.",
+          "title": "Sheppard’s OEIS A381737 Conjecture 3 on the Hermite tie generating function",
+          "value": "The identity encodes all Hermite orders with exactly two absolute coefficient maxima in one rational ordinary generating function. Its coefficients recover the entire sequence from the first positive index."
+        },
+        "zh": {
+          "statement": "设 $a(1),a(2),\\ldots$ 为按下述条件得到的 Hermite 多项式阶数，从 1 开始严格递增编号。Sheppard 猜想其普通生成函数满足\n$$\n\\sum_{n\\ge 1}a(n)X^n=\\frac{8X+5X^2+5X^3-X^4-X^5}{(1-X)^3(1+X)^2}\\qquad\\text{于 }\\mathbb{Q}[[X]].\n$$\n该级数的 $X^0$ 项系数为 $0$，每个 $n\\ge1$ 的 $X^n$ 项系数为 $a(n)$。分母的常数项为 $1$，商式取分母在 $\\mathbb{Q}[[X]]$ 中的逆。",
+          "title": "Sheppard 的 OEIS A381737 猜想 3：Hermite 系数绝对值并列最大阶数的生成函数",
+          "value": "这个恒等式用一个有理普通生成函数编码系数绝对值恰有两个最大值的所有 Hermite 多项式阶数，从第一个正索引起即可逐项读出完整数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mike Sheppard"
+        ],
+        "locator": "OEIS A381737, revision 28 (16 March 2025), FORMULA (%F), Conjecture 3. NAME (%N), EXAMPLE (%e), and OFFSET (%O) specify the coefficient condition and one-based indexing.",
+        "path": "README.md",
+        "prior_credit": "Mike Sheppard added the generating function to OEIS A381737 on 8 March 2025. Jinyuan Wang reported finite agreement on 9 March 2025 for terms less than 20000. Haobo Ma and Wenlin Zhang gave a written proof in their 2026 note, §3, Theorem 3 and equation (12). TrureTuring’s HermiteTieGeneratingFunction.result proves the complete formal statement at the cited revision.",
+        "revision": "2cb683f46e47ce6565bd1618228f222abe1b712b",
+        "sha256": "626537796ab40f564bc32727a31b298998f81fdb378de761ff35fe570a48d7b6"
+      },
+      "state": "preparing",
+      "target_digest": "4c5451c4d88441f8b8832974584c3549cf6aef2566b7d3f05e51e082e7517bce"
+    }
+  }
 }
