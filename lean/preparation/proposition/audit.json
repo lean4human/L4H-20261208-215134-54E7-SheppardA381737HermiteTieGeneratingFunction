@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 0 the polynomial is 1. Exponents outside the support have coefficient zero.",
+      "clause": "physicists-hermite",
+      "conclusion": "The polynomial has precisely the specified finite coefficient expansion.",
+      "definitions": "A rational monomial represents each term of the physicists’ Hermite expansion in DLMF 18.5.13. Its degree is k − 2r and its coefficient includes the sign and the factor 2^(k − 2r).",
+      "dependencies": "DLMF 18.5.13 and the OEIS revision 28 examples fix the normalization. The target uses Mathlib rational polynomials and natural factorials.",
+      "hypotheses": "Every factorial in a denominator is positive, and 2r ≤ k throughout the summation range.",
+      "nonvacuity": "At every k the r = 0 summand supplies the nonzero leading coefficient 2^k.",
+      "quantifiers": "The polynomial is defined for every natural order k. The sum includes exactly the natural indices 0 through floor(k/2).",
+      "scope_and_credit": "The standard physicists’ Hermite expansion specifies the family in Sheppard’s OEIS question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero has one maximizer. Order six has one maximizer at exponent two. Order eight has two at exponents two and four.",
+      "clause": "exactly-two-maximizers",
+      "conclusion": "Exactly two exponents in the full coefficient row attain its maximal absolute coefficient.",
+      "definitions": "a381737IsAbsMax uses the ordinary absolute value of the polynomial coefficient. a381737HasExactlyTwo uses two distinct ordered indices.",
+      "dependencies": "OEIS A381737 revision 28, NAME and EXAMPLE. The predicate uses the literal physicists’ coefficients.",
+      "hypotheses": "The two indicated positions satisfy j ≤ k through a381737IsAbsMax. The comparison includes parity-zero coefficients.",
+      "nonvacuity": "The finite coefficient row is nonempty and includes a positive leading absolute value. Order eight witnesses the tie predicate.",
+      "quantifiers": "For each k, maximality uses every exponent i ≤ k. The exactness biconditional checks every natural exponent j.",
+      "scope_and_credit": "Mike Sheppard’s sequence uses absolute coefficient maxima. The maxima at order eight have opposite signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order k = 0 is evaluated. Index n = 0 is unconstrained, and the first index is 1.",
+      "clause": "one-based-enumeration",
+      "conclusion": "The positive-index values enumerate all qualifying orders once. Strict increase prevents repetitions anywhere in the positive-index sequence.",
+      "definitions": "The biconditional identifies the two-maximizer orders with those attained at a unique positive index.",
+      "dependencies": "OEIS A381737 revision 28, NAME, OFFSET, EXAMPLE and b-file. The pinned proof uses HermiteAbsoluteTieOrders.result for the exhaustive enumeration.",
+      "hypotheses": "The ordering and existence clauses enforce the natural increasing listing used by the OEIS offset 1,1.",
+      "nonvacuity": "The sequence is existentially asserted at all positive indices. The OEIS examples identify 8 as a term and exclude 6.",
+      "quantifiers": "There exists a total natural-indexed sequence. Positivity and strict increase hold throughout its positive indices. The classification covers every natural order.",
+      "scope_and_credit": "The enumeration is common to Sheppard’s three numbered conjectures. Conjecture 1 specifies a pointwise closed form, and Conjecture 2 specifies a five-term recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coefficient pads the series while the enumeration starts at index one. The first positive coefficient is 8.",
+      "clause": "series-coefficients",
+      "conclusion": "The constant coefficient is zero, and each positive coefficient is the corresponding enumerated order.",
+      "definitions": "Mathlib PowerSeries.coeff extracts each coefficient. The natural order a(n) is cast to a rational.",
+      "dependencies": "OEIS A381737 revision 28, OFFSET and FORMULA. Ma and Zhang give the same positive-index series in equation (12).",
+      "hypotheses": "The series uses the same a as the complete enumeration.",
+      "nonvacuity": "All coefficients are specified. The positive indexing and the nonzero first term are witnessed by A381737.",
+      "quantifiers": "There exists a formal power series over the rationals. Its positive-coefficient requirement covers every natural n ≥ 1.",
+      "scope_and_credit": "Sheppard’s ordinary generating function is represented as a formal series with the original one-based offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator vanishes at constant degree, and the factor constant terms are each 1.",
+      "clause": "rational-series-identity",
+      "conclusion": "The series of the actual tie orders is exactly the given numerator times the formal inverse of the denominator.",
+      "definitions": "a381737Numerator is 8X + 5X² + 5X³ − X⁴ − X⁵. a381737Denominator is (1 − X)^3(1 + X)^2.",
+      "dependencies": "OEIS A381737 revision 28, FORMULA Conjecture 3. Ma and Zhang, Theorem 3 and equation (12). The pinned Lean result uses binomial-series identities in Mathlib.",
+      "hypotheses": "The denominator has constant coefficient 1 and is a unit in the rational formal power series ring.",
+      "nonvacuity": "An invertible denominator determines a unique formal quotient. Multiplying by it determines every coefficient recursively from the numerator.",
+      "quantifiers": "The equality is a single equality of formal series, hence covers the coefficient of every degree.",
+      "scope_and_credit": "This is Mike Sheppard’s full Conjecture 3. Ma and Zhang gave the later written derivation, and TrureTuring formalized the full identity with its coefficient interpretation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e20121d505f6e6a8bd75f06d667a180b904b199db57b1ac3d9983b822254120b",
+  "repository": "lean4human/L4H-20261208-215134-54E7-SheppardA381737HermiteTieGeneratingFunction",
+  "reviewer_operation": "site-review-_vNeuTCrSgtWDWgWZYLB61_J5GFakkAJttZsiyfc1HM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A381737 revision 28 contains the literal quotient in Conjecture 3 and defines the sequence by exact ties in absolute coefficient magnitude. The examples and DLMF 18.5.13 fix the physicists’ normalization. The offset 1,1 and ascending orders require the one-based list. The frozen target tests each natural order and encodes that entire list in the coefficientwise formal identity, with the expected constant term and unit denominator. The frozen target bytes agree with the original Lean input and with the registered digest. Revision 5 attributes the generating function to Sheppard. Ma and Zhang give a subsequent written solution, and TrureTuring supplies a fixed formal theorem.",
+  "source_digest": "626537796ab40f564bc32727a31b298998f81fdb378de761ff35fe570a48d7b6",
+  "target_id": "proposition"
+}
