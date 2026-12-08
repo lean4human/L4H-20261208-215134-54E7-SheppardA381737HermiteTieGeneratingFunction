@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "H_k(t)=\\sum_{r=0}^{\\lfloor k/2\\rfloor}\\frac{(-1)^r k!}{r!(k-2r)!}(2t)^{k-2r}.",
+      "id": "physicists-hermite",
+      "lean_fragment": "noncomputable def a381737Hermite (k : ℕ) : Polynomial ℚ :=\n  ∑ r ∈ Finset.range (k / 2 + 1), Polynomial.monomial (k - 2 * r)\n    ((-1 : ℚ) ^ r * k.factorial * 2 ^ (k - 2 * r) /\n      (r.factorial * (k - 2 * r).factorial))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An order qualifies exactly when precisely two distinct exponents in $\\{0,\\ldots,k\\}$ attain the maximum",
+      "id": "exactly-two-maximizers",
+      "lean_fragment": "∃ u v : ℕ, u < v ∧ ∀ j : ℕ, a381737IsAbsMax k j ↔ j = u ∨ j = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The terms $a(n)$ are positive and strictly increasing for $n\\ge1$. Every qualifying order occurs at exactly one such index.",
+      "id": "one-based-enumeration",
+      "lean_fragment": "(∀ n, 1 ≤ n → 0 < a n) ∧\n    (∀ n m, 1 ≤ n → n < m → a n < a m) ∧\n    (∀ k, a381737HasExactlyTwo k ↔ ∃! n, 1 ≤ n ∧ a n = k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has coefficient $0$ at $X^0$ and coefficient $a(n)$ at every $X^n$ with $n\\ge 1$.",
+      "id": "series-coefficients",
+      "lean_fragment": "∃ S : ℚ⟦X⟧, coeff 0 S = 0 ∧\n      (∀ n, 1 ≤ n → coeff n S = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n\\ge 1}a(n)X^n=\\frac{8X+5X^2+5X^3-X^4-X^5}{(1-X)^3(1+X)^2}",
+      "id": "rational-series-identity",
+      "lean_fragment": "constantCoeff a381737Denominator = 1 ∧\n      S = a381737Numerator * a381737Denominator⁻¹",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2cb683f46e47ce6565bd1618228f222abe1b712b",
+  "reading": {
+    "en": {
+      "contribution": "The identity encodes all Hermite orders with exactly two absolute coefficient maxima in one rational ordinary generating function. Its coefficients recover the entire sequence from the first positive index.",
+      "credit": "Mike Sheppard entered the generating function on 8 March 2025 in OEIS A381737 revision 5. Omar E. Pol numbered it Conjecture 3 in revision 24. Jinyuan Wang reported finite agreement. Haobo Ma and Wenlin Zhang proved the formula in version 3 of their 2026 note, Section 3, Theorem 3 and equation (12). The pinned TrureTuring theorem HermiteTieGeneratingFunction.result proves the full Lean proposition.",
+      "motivation": "The first qualifying degree is eight, where coefficients of x² and x⁴ have opposing signs and share absolute value 13440. Sheppard’s generating function gives a single expression for the increasing list of all degrees with that kind of tie.",
+      "statement": "For the increasing one-based enumeration $a(1),a(2),\\ldots$ of the qualifying Hermite orders below, Sheppard conjectured the ordinary generating function identity\n$$\n\\sum_{n\\ge 1}a(n)X^n=\\frac{8X+5X^2+5X^3-X^4-X^5}{(1-X)^3(1+X)^2}\\quad\\text{in }\\mathbb{Q}[[X]].\n$$\nThe series has coefficient $0$ at $X^0$ and coefficient $a(n)$ at every $X^n$ with $n\\ge 1$. The denominator has constant coefficient $1$, and the quotient uses its inverse in $\\mathbb{Q}[[X]]$.",
+      "title": "Sheppard’s OEIS A381737 Conjecture 3 on the Hermite tie generating function"
+    },
+    "zh": {
+      "contribution": "该恒等式用一个有理普通生成函数编码所有恰有两个指数使系数绝对值达到最大的 Hermite 多项式阶数，从第一个正索引起即可逐项读出完整数列。",
+      "credit": "Mike Sheppard 于 2025 年 3 月 8 日在 OEIS A381737 第 5 版加入生成函数，Omar E. Pol 在第 24 版将其编号为猜想 3。Jinyuan Wang 报告了有限范围内的验证。Haobo Ma 和 Wenlin Zhang 在 2026 年论文第 3 版第 3 节定理 3 和式 (12) 给出书面证明。TrureTuring 固定版本的 HermiteTieGeneratingFunction.result 证明完整 Lean 命题。",
+      "motivation": "首个合格阶数为 8，其二次项和四次项系数异号，绝对值同为 13440。Sheppard 给出的生成函数统一描述具有这种并列最大性质的各阶数。",
+      "statement": "设 $a(1),a(2),\\ldots$ 为按下述条件得到的 Hermite 多项式阶数，从 1 开始严格递增编号。Sheppard 猜想其普通生成函数满足\n$$\n\\sum_{n\\ge 1}a(n)X^n=\\frac{8X+5X^2+5X^3-X^4-X^5}{(1-X)^3(1+X)^2}\\qquad\\text{于 }\\mathbb{Q}[[X]].\n$$\n该级数的 $X^0$ 项系数为 $0$，每个 $n\\ge1$ 的 $X^n$ 项系数为 $a(n)$。分母的常数项为 $1$，商式取分母在 $\\mathbb{Q}[[X]]$ 中的逆。",
+      "title": "Sheppard 的 OEIS A381737 猜想 3：Hermite 系数绝对值并列最大阶数的生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-215134-54E7-SheppardA381737HermiteTieGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "Order zero is tested. The series constant term is zero and a(0) is free. The degree-six and degree-eight examples distinguish a unique maximum from a tie.",
+    "correspondence": {
+      "conclusion": "The formal series of the enumeration has the stated rational generating function with the precise numerator and denominator from revision 28.",
+      "correspondence": "The frozen manuscript, bilingual production content and exact Lean file agree on normalization, the full coefficient row, the tie predicate, the enumeration, the zero constant term and the quotient. The notation for the quotient uses the formal inverse of a denominator with constant coefficient one.",
+      "definitions": "The target uses the literal physicists’ Hermite expansion over the rationals, absolute coefficient comparisons on the full row, and a strictly increasing one-based enumeration of the two-maximizer orders.",
+      "hypotheses": "Every natural order is eligible for the test. Exactly two distinct exponents must attain the maximum. Only positive sequence indices carry terms of the OEIS enumeration.",
+      "reviewer": "site-review-_vNeuTCrSgtWDWgWZYLB61_J5GFakkAJttZsiyfc1HM",
+      "scope": "The complete positive-index ordinary generating function in Conjecture 3 is assessed. Conjectures 1 and 2 ask for the closed form and the recurrence of the same list.",
+      "source_statement": "Mike Sheppard, OEIS A381737 revision 28, FORMULA Conjecture 3, read together with NAME, EXAMPLE and OFFSET 1,1."
+    },
+    "dependencies": "OEIS A381737 revisions 5, 24 and 28, DLMF 18.5.13 and Mathlib. The later written proof is Ma–Zhang version 3, Section 3, Theorem 3 and equation (12). The proof adapter uses the pinned TrureTuring declaration.",
+    "domains": "Natural orders and exponents, positive natural enumeration indices and rational formal power series.",
+    "nonvacuity": "The finite coefficient row contains its nonzero leading term. The proposition demands an actual enumeration at all positive indices and asserts the entire series. The first five positive coefficients are 8, 13, 34, 43 and 76.",
+    "preparer": "site-publication-2cb683f46e47ce6565bd1618228f222abe1b712b",
+    "reviewer": "site-review-_vNeuTCrSgtWDWgWZYLB61_J5GFakkAJttZsiyfc1HM",
+    "source_sha256": "626537796ab40f564bc32727a31b298998f81fdb378de761ff35fe570a48d7b6",
+    "target_digest": "4c5451c4d88441f8b8832974584c3549cf6aef2566b7d3f05e51e082e7517bce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mike Sheppard"
+    ],
+    "locator": "OEIS A381737, revision 28 (16 March 2025), FORMULA (%F), Conjecture 3. NAME (%N), EXAMPLE (%e), and OFFSET (%O) specify the coefficient condition and one-based indexing.",
+    "path": "README.md",
+    "prior_credit": "Mike Sheppard added the generating function to OEIS A381737 on 8 March 2025. Jinyuan Wang reported finite agreement on 9 March 2025 for terms less than 20000. Haobo Ma and Wenlin Zhang gave a written proof in their 2026 note, §3, Theorem 3 and equation (12). TrureTuring’s HermiteTieGeneratingFunction.result proves the complete formal statement at the cited revision.",
+    "revision": "2cb683f46e47ce6565bd1618228f222abe1b712b",
+    "sha256": "626537796ab40f564bc32727a31b298998f81fdb378de761ff35fe570a48d7b6"
+  },
+  "source_digest": "626537796ab40f564bc32727a31b298998f81fdb378de761ff35fe570a48d7b6",
+  "sources": {
+    "README.md": {
+      "sha256": "626537796ab40f564bc32727a31b298998f81fdb378de761ff35fe570a48d7b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Coeff\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\n/-- The physicists' Hermite polynomial of order `k` over the rationals. -/\nnoncomputable def a381737Hermite (k : ℕ) : Polynomial ℚ :=\n  ∑ r ∈ Finset.range (k / 2 + 1), Polynomial.monomial (k - 2 * r)\n    ((-1 : ℚ) ^ r * k.factorial * 2 ^ (k - 2 * r) /\n      (r.factorial * (k - 2 * r).factorial))\n\n/-- Absolute maximality among all coefficients from degree zero through `k`. -/\ndef a381737IsAbsMax (k j : ℕ) : Prop :=\n  j ≤ k ∧ ∀ i, i ≤ k →\n    |(a381737Hermite k).coeff i| ≤ |(a381737Hermite k).coeff j|\n\ndef a381737HasExactlyTwo (k : ℕ) : Prop :=\n  ∃ u v : ℕ, u < v ∧ ∀ j : ℕ, a381737IsAbsMax k j ↔ j = u ∨ j = v\n\nnoncomputable def a381737Numerator : ℚ⟦X⟧ :=\n  8 * X + 5 * X ^ 2 + 5 * X ^ 3 - X ^ 4 - X ^ 5\n\nnoncomputable def a381737Denominator : ℚ⟦X⟧ :=\n  (1 - X) ^ 3 * (1 + X) ^ 2\n\n/-- OEIS A381737, Conjecture 3, with its one-based enumeration and formal series. -/\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ,\n    (∀ n, 1 ≤ n → 0 < a n) ∧\n    (∀ n m, 1 ≤ n → n < m → a n < a m) ∧\n    (∀ k, a381737HasExactlyTwo k ↔ ∃! n, 1 ≤ n ∧ a n = k) ∧\n    ∃ S : ℚ⟦X⟧, coeff 0 S = 0 ∧\n      (∀ n, 1 ≤ n → coeff n S = (a n : ℚ)) ∧\n      constantCoeff a381737Denominator = 1 ∧\n      S = a381737Numerator * a381737Denominator⁻¹\n",
+    "state": "preparing",
+    "target_digest": "4c5451c4d88441f8b8832974584c3549cf6aef2566b7d3f05e51e082e7517bce"
+  },
+  "target_id": "proposition"
+}
